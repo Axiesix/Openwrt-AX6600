@@ -90,8 +90,7 @@ UPDATE_PACKAGE "luci-app-opennds" "zensea/luci-app-opennds" "main" "pkg"
 # OPAssistant / OpenAppFilter（DPI 应用过滤）：源码包含 luci-app-oaf / oaf / open-app-filter 三个包
 UPDATE_PACKAGE "oaf" "destan19/OpenAppFilter" "master" "pkg"
 
-# Tailscale 管理界面（Go 服务端由官方 feed 提供，此处只补 LuCI 入口）
-UPDATE_PACKAGE "luci-app-tailscale" "asvow/luci-app-tailscale" "main" ""
+# Tailscale 本版不集成：Go 源码编译会 OOM，且 WireGuard 已满足远程需求。后续需要再单独做一版。
 
 # Songloft 音乐服务：只集成 LuCI 界面（all 架构纯脚本），服务端 lite 版后续按需装 IPK，
 # 避免 Go 工具链进入 buildroot 导致 GitHub runner OOM（历史踩坑）
