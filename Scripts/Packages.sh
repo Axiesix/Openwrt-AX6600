@@ -61,44 +61,41 @@ UPDATE_PACKAGE() {
 #UPDATE_PACKAGE "homeproxy" "ones20250/homeproxy" "master"
 #UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 
-# Nikki 代理：PURE/PLUS 均内置（替代 OpenClash / PassWall2）
-UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
+# ==========================================================
+# V9 定制：OpenClash 替代 Nikki，精简冗余，按需集成
+# 用户取舍（2026-12）：保留 DDNS/UPnP/ttyd/Samba4/去广告；
+# 去掉 Docker/PassWall2/AdGuardHome/ZeroTier/Nikki；
+# 新增 openNDS 门户 / OAF 应用过滤 / Songloft-lite / Tailscale 界面 / carbon 主题。
+# ==========================================================
 
-# 主题：feed 里的版本落后（argon 只有 3.0.0），全部改成源码拉最新
-# 目录名必须保持 luci-theme-xxx，luci.mk 用目录名推导包名，改名会编不出来
+# 主题：只要 carbon（lucity.mk 用目录名推导包名，目录名必须保留 luci-theme-xxx）
 UPDATE_PACKAGE "luci-theme-carbon" "mrjoechen/luci-theme-carbon" "main" ""
-UPDATE_PACKAGE "luci-theme-argon" "jerrykuku/luci-theme-argon" "master" ""
 
-# homeproxy（sing-box 内核）：仓库根目录就是包本体 luci-app-homeproxy，
-# clone 下来目录名是 homeproxy，必须重命名，否则包名会变成 homeproxy 而不是 luci-app-homeproxy
-UPDATE_PACKAGE "luci-app-homeproxy" "ones20250/homeproxy" "master" "name"
-
-# 雅典娜 LED 点阵屏（27x5）：源码编不出，官方 feed 也没有，只能用上游预编译的 aarch64 二进制。
-# 仓库里 athena-led/（核心）与 luci-app-athena-led/（JS 界面）是两个包，pkg 模式会一并提取。
-# 必须用 zcracker 这个源：unraveloop 仓库的 v2.5.0 从没发布过 asset，走那边直接 404。
+# 雅典娜 LED 点阵屏（27x5）：用 zcracker 预编译 aarch64 二进制源，pkg 模式一并提取核心+界面
 UPDATE_PACKAGE "athena-led" "zcracker/JDC-AX6600-Athena-LED-Controller" "v2.5.0" "pkg"
 
-# Nikki 地理数据放进构建覆盖层 files/，随固件打包，避免首启在线拉取失败
-mkdir -p ../files/etc/nikki/run
-for f in geosite.dat geoip.dat; do
-	if ! curl -fsSL --retry 3 --connect-timeout 20 -o "../files/etc/nikki/run/$f" \
-		"https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/$f"; then
-		rm -f "../files/etc/nikki/run/$f"
-		echo "WARN: $f 下载失败，固件将不含该地理数据"
-	fi
-done
+# 分区扩容 + 网络唤醒（wolultra/timewol），从 viking 包集提取
+UPDATE_PACKAGE "partexp" "sirpdboy/luci-app-partexp" "main"
+UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
 
-if [[ "${WRT_PROFILE^^}" == "PLUS" ]]; then
-	# LuCI 入口随 "pkg" 通配一并提取，依赖包（xray、sing-box、geodata 等）
-	# 由 passwall_packages feed 提供，避免同名包双重定义。
-	UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
-	#一代 PassWall 已由 PassWall2 取代，fork 者如需可取消注释，并同步启用 Config/GENERAL_AX6600_PLUS.txt 中对应配置段
-	#UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
-	UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
-	# 分区扩容与网络唤醒：源码仅 PLUS 版拉取，PURE 纯净版不集成
-	UPDATE_PACKAGE "partexp" "sirpdboy/luci-app-partexp" "main"
-	UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
-fi
+# OpenClash（完整版，保留维护面板 + 网页面板）：clone 仓库后 pkg 模式提取 luci-app-openclash
+# 依赖（xray/sing-box 内核，运行时由 OpenClash 自行下载，不进固件源码编译）
+UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
+
+# openNDS 门户认证：
+# 核心 opennds 用 immortalwrt 官方 feed（net/opennds，已在 .config 启用）；
+# LuCI 界面从 zensea 仓库取（其 opennds/ 是子模块，浅克隆拉不到，只取 luci-app-opennds 本体）
+UPDATE_PACKAGE "luci-app-opennds" "zensea/luci-app-opennds" "main" "pkg"
+
+# OPAssistant / OpenAppFilter（DPI 应用过滤）：源码包含 luci-app-oaf / oaf / open-app-filter 三个包
+UPDATE_PACKAGE "oaf" "destan19/OpenAppFilter" "master" "pkg"
+
+# Tailscale 管理界面（Go 服务端由官方 feed 提供，此处只补 LuCI 入口）
+UPDATE_PACKAGE "luci-app-tailscale" "asvow/luci-app-tailscale" "main" ""
+
+# Songloft 音乐服务：只集成 LuCI 界面（all 架构纯脚本），服务端 lite 版后续按需装 IPK，
+# 避免 Go 工具链进入 buildroot 导致 GitHub runner OOM（历史踩坑）
+UPDATE_PACKAGE "luci-app-songloft" "songloft-org/songloft-for-router" "main" "pkg"
 
 #UPDATE_PACKAGE "mosdns" "sbwml/luci-app-mosdns" "v5" "" "v2dat"
 
