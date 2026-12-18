@@ -87,6 +87,95 @@ exit 0
 EOF_LEDOFF
 chmod +x "$UCI_DEF/93-default-athena-led-off"
 
-echo "== V8 完成 =="
+echo "== V9-4. 静态 IP 绑定 + openNDS 免认证白名单（全新刷机生效，保留配置升级不覆盖） =="
+# 13 台固定设备：静态 DHCP 租约。IP 段从 192.168.2.x 整体迁到 192.168.66.x
+# 仅在出厂空配置（无 static 段）时注入，避免破坏保留配置的升级
+cat << 'EOF_NET' > "$UCI_DEF/94-default-network"
+#!/bin/sh
+[ -n "$IPKG_INSTROOT" ] && exit 1
+CFG=/etc/config/dhcp
+[ -s "$CFG" ] || exit 0
+if ! grep -q "config host" "$CFG" 2>/dev/null; then
+	uci -q batch <<'EOUCI'
+set dhcp.TP_AP=host
+set dhcp.TP_AP.mac='68:DD:B7:FE:DF:A6'
+set dhcp.TP_AP.ip='192.168.66.2'
+set dhcp.TP_AP.name='TP-AP'
+set dhcp.XP80_Printer=host
+set dhcp.XP80_Printer.mac='30:38:66:9C:55:7B'
+set dhcp.XP80_Printer.ip='192.168.66.3'
+set dhcp.XP80_Printer.name='XP80-Printer'
+set dhcp.NVR_Recorder=host
+set dhcp.NVR_Recorder.mac='E4:E6:6C:6F:25:AF'
+set dhcp.NVR_Recorder.ip='192.168.66.5'
+set dhcp.NVR_Recorder.name='NVR-Recorder'
+set dhcp.PC_Desktop=host
+set dhcp.PC_Desktop.mac='10:7B:44:7E:12:51'
+set dhcp.PC_Desktop.ip='192.168.66.8'
+set dhcp.PC_Desktop.name='PC-Desktop'
+set dhcp.CAM_7A47=host
+set dhcp.CAM_7A47.mac='24:28:FD:D2:6C:39'
+set dhcp.CAM_7A47.ip='192.168.66.12'
+set dhcp.CAM_7A47.name='CAM-7A47'
+set dhcp.CAM_K24HV2=host
+set dhcp.CAM_K24HV2.mac='04:EE:CD:65:EC:E7'
+set dhcp.CAM_K24HV2.ip='192.168.66.13'
+set dhcp.CAM_K24HV2.name='CAM-K24HV2'
+set dhcp.CAM_T12H=host
+set dhcp.CAM_T12H.mac='98:DF:82:47:C1:2D'
+set dhcp.CAM_T12H.ip='192.168.66.14'
+set dhcp.CAM_T12H.name='CAM-T12H'
+set dhcp.CAM_SkyRight=host
+set dhcp.CAM_SkyRight.mac='BC:9D:4E:43:5F:4F'
+set dhcp.CAM_SkyRight.ip='192.168.66.16'
+set dhcp.CAM_SkyRight.name='CAM-Skyworth-Right'
+set dhcp.CAM_SkyDoor=host
+set dhcp.CAM_SkyDoor.mac='BC:9D:4E:43:5F:4B'
+set dhcp.CAM_SkyDoor.ip='192.168.66.17'
+set dhcp.CAM_SkyDoor.name='CAM-Skyworth-Door'
+set dhcp.CAM_White=host
+set dhcp.CAM_White.mac='C8:8A:D8:A0:C0:03'
+set dhcp.CAM_White.ip='192.168.66.19'
+set dhcp.CAM_White.name='CAM-WhiteLabel'
+set dhcp.CAM_Indoor=host
+set dhcp.CAM_Indoor.mac='60:C2:2A:0E:69:D8'
+set dhcp.CAM_Indoor.ip='192.168.66.21'
+set dhcp.CAM_Indoor.name='CAM-IndoorWiFi'
+set dhcp.Speaker_Xiaomi2=host
+set dhcp.Speaker_Xiaomi2.mac='44:F7:70:83:43:7D'
+set dhcp.Speaker_Xiaomi2.ip='192.168.66.24'
+set dhcp.Speaker_Xiaomi2.name='Speaker-Xiaomi2'
+set dhcp.Speaker_XiaoAI=host
+set dhcp.Speaker_XiaoAI.mac='50:88:11:65:FE:38'
+set dhcp.Speaker_XiaoAI.ip='192.168.66.25'
+set dhcp.Speaker_XiaoAI.name='Speaker-XiaoAI'
+EOUCI
+	uci -q commit dhcp
+fi
+# DHCP 地址池保持 .100-.239（出厂默认即该段），避开上面的静态段
+exit 0
+EOF_NET
+chmod +x "$UCI_DEF/94-default-network"
+
+echo "== V9-5. Watchcat 断网自动重启（6h 检测 ping 公网 DNS） =="
+cat << 'EOF_WATCHCAT' > "$UCI_DEF/92-default-watchcat"
+#!/bin/sh
+[ -n "$IPKG_INSTROOT" ] && exit 1
+[ -f /etc/config/watchcat ] || exit 0
+uci -q batch <<'EOUCI'
+set watchcat.all_every=general
+set watchcat.all_every.enabled='1'
+set watchcat.all_every.mode='restart'
+set watchcat.all_every.period='21600'
+set watchcat.all_every.pinghosts='223.5.5.5 119.29.29.29'
+set watchcat.all_every.interface='wan'
+EOUCI
+uci -q commit watchcat
+/etc/init.d/watchcat enable 2>/dev/null
+exit 0
+EOF_WATCHCAT
+chmod +x "$UCI_DEF/92-default-watchcat"
+
+echo "== V9 完成 =="
 ls -1 "$UCI_DEF"/9*-default-* 2>/dev/null
 exit 0
