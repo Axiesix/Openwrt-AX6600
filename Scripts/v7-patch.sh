@@ -31,6 +31,22 @@ else
 	exit 1
 fi
 
+echo "== V8-0a. 修复 athena-led 双包文件冲突 =="
+# zcracker 预编译的 athena-led 已自带 /etc/config/athena_led 与 /etc/init.d/athena_led。
+# feed 里的 luci-app-athena-led 也复制 ./root/*（含同名配置和 init），apk 安装会互相覆盖导致构建失败。
+# 这里只保留它的 LuCI 界面文件，不再复制 root 下的系统文件。
+ATH_LED_MK="./package/emortal/luci-app-athena-led/Makefile"
+if [ -f "$ATH_LED_MK" ]; then
+	if grep -q 'cp -pR ./root/\*' "$ATH_LED_MK"; then
+		sed -i '/cp -pR \.\/root\/\*/d' "$ATH_LED_MK"
+		echo "已移除 luci-app-athena-led 中重复的 root 文件复制"
+	else
+		echo "luci-app-athena-led 无重复 root 文件复制，跳过"
+	fi
+else
+	echo "WARN: 未找到 $ATH_LED_MK，跳过（若构建失败需检查路径）"
+fi
+
 echo "== V8-1. openssh 首启初始化 =="
 # 出厂 sshd_config 是 22 端口 + PasswordAuthentication no（只认密钥），
 # 22 已被 dropbear 占用，openssh 必须让开，否则两个服务抢端口谁都进不去。
