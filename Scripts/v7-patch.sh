@@ -32,19 +32,21 @@ else
 fi
 
 echo "== V8-0a. 修复 athena-led 双包文件冲突 =="
-# zcracker 预编译的 athena-led 已自带 /etc/config/athena_led 与 /etc/init.d/athena_led。
-# feed 里的 luci-app-athena-led 也复制 ./root/*（含同名配置和 init），apk 安装会互相覆盖导致构建失败。
-# 这里只保留它的 LuCI 界面文件，不再复制 root 下的系统文件。
-ATH_LED_MK="./package/emortal/luci-app-athena-led/Makefile"
-if [ -f "$ATH_LED_MK" ]; then
-	if grep -q 'cp -pR ./root/\*' "$ATH_LED_MK"; then
-		sed -i '/cp -pR \.\/root\/\*/d' "$ATH_LED_MK"
-		echo "已移除 luci-app-athena-led 中重复的 root 文件复制"
-	else
-		echo "luci-app-athena-led 无重复 root 文件复制，跳过"
+# zcracker 预编译的 athena-led 已自带 /etc/config/athena_led、/etc/init.d/athena_led、/usr/sbin/athena-led。
+# 源码里的 luci-app-athena-led 也带这三份文件，apk 安装会互相覆盖导致构建失败。
+# 新版 luci.mk 自动安装 root/ 下文件，所以直接删除界面包里的重复系统文件，只保留 LuCI 菜单/ACL/网页资源。
+ATH_LED_DIR="./package/emortal/luci-app-athena-led"
+ATH_LED_MK="$ATH_LED_DIR/Makefile"
+if [ -d "$ATH_LED_DIR" ]; then
+	rm -f "$ATH_LED_DIR/root/etc/config/athena_led" \
+	      "$ATH_LED_DIR/root/etc/init.d/athena_led" \
+	      "$ATH_LED_DIR/root/usr/sbin/athena-led"
+	if [ -f "$ATH_LED_MK" ]; then
+		awk 'BEGIN{skip=0} /^define Package\/\$\(PKG_NAME\)\/conffiles$/{skip=1;next} skip && /^endef$/{skip=0;next} !skip' "$ATH_LED_MK" > "$ATH_LED_MK.tmp" && mv "$ATH_LED_MK.tmp" "$ATH_LED_MK"
 	fi
+	echo "已移除 luci-app-athena-led 中重复的 config/init/sbin 文件"
 else
-	echo "WARN: 未找到 $ATH_LED_MK，跳过（若构建失败需检查路径）"
+	echo "WARN: 未找到 $ATH_LED_DIR，跳过（若构建失败需检查路径）"
 fi
 
 echo "== V8-1. openssh 首启初始化 =="
