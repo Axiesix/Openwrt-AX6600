@@ -87,8 +87,11 @@ UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
 # LuCI 界面从 zensea 仓库取（其 opennds/ 是子模块，浅克隆拉不到，只取 luci-app-opennds 本体）
 UPDATE_PACKAGE "luci-app-opennds" "zensea/luci-app-opennds" "main" "pkg"
 
-# OPAssistant / OpenAppFilter（DPI 应用过滤）：源码包含 luci-app-oaf / oaf / open-app-filter 三个包
-UPDATE_PACKAGE "oaf" "destan19/OpenAppFilter" "master" "pkg"
+# OPAssistant / OpenAppFilter（DPI 应用过滤）：
+# 全套走 openwrt 官方 feed（net/open-app-filter 同时提供 kmod-oaf 内核模块 + appfilter）。
+# 不要克隆 destan19 源码：它的 oaf/ 也定义 kmod-oaf，会和官方 feed 同名双重定义，
+# 触发 Kconfig 递归依赖（symbol PACKAGE_kmod-oaf is selected by PACKAGE_kmod-oaf），
+# 导致 kmod-oaf 被踢出、appfilter 装不上而编译失败。V9 首轮已踩此坑。
 
 # Tailscale 本版不集成：Go 源码编译会 OOM，且 WireGuard 已满足远程需求。后续需要再单独做一版。
 
