@@ -82,10 +82,7 @@ UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-ap
 # 依赖（xray/sing-box 内核，运行时由 OpenClash 自行下载，不进固件源码编译）
 UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
 
-# openNDS 门户认证：
-# 核心 opennds 用 immortalwrt 官方 feed（net/opennds，已在 .config 启用）；
-# LuCI 界面从 zensea 仓库取（其 opennds/ 是子模块，浅克隆拉不到，只取 luci-app-opennds 本体）
-UPDATE_PACKAGE "luci-app-opennds" "zensea/luci-app-opennds" "main" "pkg"
+# openNDS 门户认证：已彻底移除（干净固件不集成，用户后续按需单独装）
 
 # OPAssistant / OpenAppFilter（DPI 应用过滤）：
 # 全套走 openwrt 官方 feed（net/open-app-filter 同时提供 kmod-oaf 内核模块 + appfilter）。
