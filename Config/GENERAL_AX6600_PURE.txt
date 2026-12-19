@@ -77,7 +77,11 @@ CONFIG_PACKAGE_opennds=y
 CONFIG_PACKAGE_luci-app-opennds=y
 
 # ---------- OPAssistant / OpenAppFilter（DPI 应用过滤） ----------
-CONFIG_PACKAGE_luci-app-oaf=y
+# 官方 feed 包名：kmod-oaf(内核模块) + appfilter(主程序) + luci-app-appfilter(界面)
+# 注意界面包叫 luci-app-appfilter，不是 luci-app-oaf（后者是 destan19 源码的名字）
+CONFIG_PACKAGE_kmod-oaf=y
+CONFIG_PACKAGE_appfilter=y
+CONFIG_PACKAGE_luci-app-appfilter=y
 
 # ---------- 分区扩容 + 网络唤醒（沿用 PLUS 的实用工具，PURE 也集成） ----------
 CONFIG_PACKAGE_luci-app-partexp=y
