@@ -88,7 +88,8 @@ EOF_LEDOFF
 chmod +x "$UCI_DEF/93-default-athena-led-off"
 
 echo "== V9-4. 静态 IP 绑定（全新刷机生效，保留配置升级不覆盖） =="
-# 12 台固定设备：沿用实时配置中的设备名/MAC/末位 IP，网段迁到 10.0.66.x
+# 11 台固定设备：沿用实时配置中的设备名/MAC/末位 IP，网段迁到 10.0.66.x
+# 小米音箱/电热毯/WiFi 摄像头不绑静态 IP，等用户自己确认后再改
 # 固定段 .2-.99，DHCP 段 .100-.239，预留 .240-.254
 # 仅在出厂空配置（无 static 段）时注入，避免破坏保留配置的升级
 cat << 'EOF_NET' > "$UCI_DEF/94-default-network"
@@ -142,10 +143,6 @@ set dhcp.CAM_White=host
 set dhcp.CAM_White.mac='C8:8A:D8:A0:C0:03'
 set dhcp.CAM_White.ip='10.0.66.19'
 set dhcp.CAM_White.name='CAM-WhiteLabel'
-set dhcp.CAM_Indoor=host
-set dhcp.CAM_Indoor.mac='60:C2:2A:0E:69:D8'
-set dhcp.CAM_Indoor.ip='10.0.66.21'
-set dhcp.CAM_Indoor.name='CAM-IndoorWiFi'
 EOUCI
 	uci -q commit dhcp
 fi
