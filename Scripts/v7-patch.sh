@@ -33,20 +33,23 @@ fi
 
 echo "== V8-0a. 修复 athena-led 双包文件冲突 =="
 # zcracker 预编译的 athena-led 已自带 /etc/config/athena_led、/etc/init.d/athena_led、/usr/sbin/athena-led。
-# 源码里的 luci-app-athena-led 也带这三份文件，apk 安装会互相覆盖导致构建失败。
-# 新版 luci.mk 自动安装 root/ 下文件，所以直接删除界面包里的重复系统文件，只保留 LuCI 菜单/ACL/网页资源。
-ATH_LED_DIR="./package/emortal/luci-app-athena-led"
-ATH_LED_MK="$ATH_LED_DIR/Makefile"
-if [ -d "$ATH_LED_DIR" ]; then
-	rm -f "$ATH_LED_DIR/root/etc/config/athena_led" \
-	      "$ATH_LED_DIR/root/etc/init.d/athena_led" \
-	      "$ATH_LED_DIR/root/usr/sbin/athena-led"
-	if [ -f "$ATH_LED_MK" ]; then
-		awk 'BEGIN{skip=0} /^define Package\/\$\(PKG_NAME\)\/conffiles$/{skip=1;next} skip && /^endef$/{skip=0;next} !skip' "$ATH_LED_MK" > "$ATH_LED_MK.tmp" && mv "$ATH_LED_MK.tmp" "$ATH_LED_MK"
-	fi
-	echo "已移除 luci-app-athena-led 中重复的 config/init/sbin 文件"
+# 界面包（无论来自 feeds 还是克隆提取到 package/ 根目录）也带这三份文件，apk 安装会互相覆盖导致构建失败。
+# 新版 luci.mk 自动安装 root/ 下文件，动态查找所有 luci-app-athena-led 目录并删除重复系统文件，只保留 LuCI 菜单/ACL/网页资源。
+FOUND_ATH_DIRS=$(find ./package ./feeds -type d -name "luci-app-athena-led" 2>/dev/null || true)
+if [ -n "$FOUND_ATH_DIRS" ]; then
+	while IFS= read -r ATH_LED_DIR; do
+		[ -n "$ATH_LED_DIR" ] || continue
+		rm -f "$ATH_LED_DIR/root/etc/config/athena_led" \
+		      "$ATH_LED_DIR/root/etc/init.d/athena_led" \
+		      "$ATH_LED_DIR/root/usr/sbin/athena-led"
+		ATH_LED_MK="$ATH_LED_DIR/Makefile"
+		if [ -f "$ATH_LED_MK" ]; then
+			awk 'BEGIN{skip=0} /^define Package\/\$\(PKG_NAME\)\/conffiles$/{skip=1;next} skip && /^endef$/{skip=0;next} !skip' "$ATH_LED_MK" > "$ATH_LED_MK.tmp" && mv "$ATH_LED_MK.tmp" "$ATH_LED_MK"
+		fi
+		echo "已移除 $ATH_LED_DIR 中重复的 config/init/sbin 文件"
+	done <<< "$FOUND_ATH_DIRS"
 else
-	echo "WARN: 未找到 $ATH_LED_DIR，跳过（若构建失败需检查路径）"
+	echo "WARN: 未找到 luci-app-athena-led 目录，跳过"
 fi
 
 echo "== V8-1. openssh 首启初始化 =="
@@ -73,16 +76,16 @@ exit 0
 EOF_SSHD
 chmod +x "$UCI_DEF/96-default-sshd"
 
-echo "== V8-2. 默认主题 carbon =="
-# 仅在仍停留在 bootstrap 时改；保留配置升级不覆盖用户自己选过的主题
+echo "== V10-2. 默认主题 MaoFan =="
+# 仅在仍停留在 bootstrap/carbon 时改；保留配置升级不覆盖用户自己选过的主题
 cat << 'EOF_THEME' > "$UCI_DEF/95-default-theme"
 #!/bin/sh
 [ -n "$IPKG_INSTROOT" ] && exit 1
 [ -f /etc/config/luci ] || exit 0
 CUR=$(uci -q get luci.main.mediaurlbase)
 case "$CUR" in
-	""|*/bootstrap)
-		uci -q set luci.main.mediaurlbase='/luci-static/carbon'
+	""|*/bootstrap|*/carbon)
+		uci -q set luci.main.mediaurlbase='/luci-static/maofan'
 		uci -q commit luci
 		;;
 esac

@@ -62,14 +62,26 @@ UPDATE_PACKAGE() {
 #UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 
 # ==========================================================
-# V9 定制：OpenClash 替代 Nikki，精简冗余，按需集成
-# 用户取舍（2026-12）：保留 DDNS/UPnP/ttyd/Samba4/去广告；
-# 去掉 Docker/PassWall2/AdGuardHome/ZeroTier/Nikki；
-# 新增 openNDS 门户 / OAF 应用过滤 / Songloft-lite / Tailscale 界面 / carbon 主题。
+# V10 定制：MaoFan 主题 + PassWall2 分流 + Aria2 下载，精简冗余
+# 用户取舍（2026-12-23）：保留 DDNS/UPnP/ttyd/Samba4/adblock-fast/WireGuard/Watchcat/OAF；
+# 去掉 Docker/OpenClash/Nikki/AdGuardHome/ZeroTier/Tailscale/openNDS/USB 打印机；
+# 主题由 carbon 换为 MaoFan，新增 Aria2 与存储/温度/串口驱动。
 # ==========================================================
 
-# 主题：只要 carbon（lucity.mk 用目录名推导包名，目录名必须保留 luci-theme-xxx）
-UPDATE_PACKAGE "luci-theme-carbon" "mrjoechen/luci-theme-carbon" "main" ""
+# 主题：MaoFan（猫点饭）四件套：luci-theme-maofan / luci-app-maofan / maofan-data / maofan-stun
+# 源码编译集成按官方 README：复制 packages/ 下全部目录到 package/（luCI.mk 以目录名推导包名）
+rm -rf "../feeds/luci/themes/luci-theme-maofan" 2>/dev/null || true
+git clone --depth=1 --single-branch --branch main "https://github.com/huladabang/luci-theme-maofan.git"
+if [ -d "./luci-theme-maofan/packages" ]; then
+	cp -rf ./luci-theme-maofan/packages/* ./
+	if [ -n "$GITHUB_WORKSPACE" ]; then
+		echo "luci-theme-maofan huladabang/luci-theme-maofan main $(git -C ./luci-theme-maofan rev-parse --short HEAD)" >> "$GITHUB_WORKSPACE/package-versions.txt"
+	fi
+else
+	echo "FATAL: MaoFan 仓库 packages/ 目录缺失"
+	exit 1
+fi
+rm -rf "./luci-theme-maofan/"
 
 # 雅典娜 LED 点阵屏（27x5）：用 zcracker 预编译 aarch64 二进制源，pkg 模式一并提取核心+界面
 UPDATE_PACKAGE "athena-led" "zcracker/JDC-AX6600-Athena-LED-Controller" "v2.5.0" "pkg"
@@ -78,9 +90,9 @@ UPDATE_PACKAGE "athena-led" "zcracker/JDC-AX6600-Athena-LED-Controller" "v2.5.0"
 UPDATE_PACKAGE "partexp" "sirpdboy/luci-app-partexp" "main"
 UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
 
-# OpenClash（完整版，保留维护面板 + 网页面板）：clone 仓库后 pkg 模式提取 luci-app-openclash
-# 依赖（xray/sing-box 内核，运行时由 OpenClash 自行下载，不进固件源码编译）
-UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
+# PassWall2（替代 OpenClash）：pkg 模式提取 luci-app-openclash 之外的 luci-app-passwall2
+# 依赖（xray/sing-box/geodata）由 passwall_packages feed 提供，避免同名包双重定义
+UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
 
 # openNDS 门户认证：已彻底移除（干净固件不集成，用户后续按需单独装）
 
