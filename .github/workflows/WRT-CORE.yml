@@ -355,6 +355,7 @@ jobs:
 
       - name: Prepare Rust Toolchain
         if: env.WRT_TEST != 'true'
+        continue-on-error: true
         run: |
           cd ./wrt/
 
