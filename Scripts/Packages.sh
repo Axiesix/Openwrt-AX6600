@@ -86,9 +86,11 @@ rm -rf "./luci-theme-maofan/"
 # 雅典娜 LED 点阵屏（27x5）：用 zcracker 预编译 aarch64 二进制源，pkg 模式一并提取核心+界面
 UPDATE_PACKAGE "athena-led" "zcracker/JDC-AX6600-Athena-LED-Controller" "v2.5.0" "pkg"
 
-# 分区扩容 + 网络唤醒（wolultra/timewol），从 viking 包集提取
+# 分区扩容 + 超级网络唤醒（只保留 wolultra 一个），从 viking 包集提取
 UPDATE_PACKAGE "partexp" "sirpdboy/luci-app-partexp" "main"
 UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
+# 只保留「超级网络唤醒」(luci-app-wolultra + 中文包)，移除其他 WOL 插件，避免后台菜单重复
+find ./viking -maxdepth 3 -type d \( -iname "*wolplus*" -o -iname "*timewol*" -o -iname "luci-app-wol" \) -prune -exec rm -rf {} + 2>/dev/null || true
 
 # PassWall2（替代 OpenClash）：pkg 模式提取 luci-app-openclash 之外的 luci-app-passwall2
 # 依赖（xray/sing-box/geodata）由 passwall_packages feed 提供，避免同名包双重定义
