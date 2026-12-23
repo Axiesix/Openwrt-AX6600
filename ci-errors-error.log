@@ -1,12 +1,769 @@
 ### retry make rc=2
 
 ### grep Error
-2:make[2]: *** [/mnt/build_wrt/tmp/info/.files-targetinfo.mk:32: /mnt/build_wrt/tmp/info/.targetinfo-qoriq] Error 1
-3:make[1]: *** [/mnt/build_wrt/include/toplevel.mk:112: prepare-tmpinfo] Error 2
-4:make: *** [/mnt/build_wrt/include/toplevel.mk:272: world] Error 2
+752:make[3]: *** [/mnt/build_wrt/feeds/luci/luci.mk:423: /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/.prepared_079ca6f9ec6d438c2f7bdf2259644b41_6664517399ebbbc92a37c5bb081b5c53] Error 1
+756:make[2]: *** [package/Makefile:257: package/emortal/luci-app-router-tool/compile] Error 1
+758:make[1]: *** [package/Makefile:253: /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.package_compile] Error 2
+760:make: *** [/mnt/build_wrt/include/toplevel.mk:274: world] Error 2
 
 ### tail 900
-mv: cannot stat '/mnt/build_wrt/tmp/info/.targetinfo-qoriq.tmp': No such file or directory
-make[2]: *** [/mnt/build_wrt/tmp/info/.files-targetinfo.mk:32: /mnt/build_wrt/tmp/info/.targetinfo-qoriq] Error 1
-make[1]: *** [/mnt/build_wrt/include/toplevel.mk:112: prepare-tmpinfo] Error 2
-make: *** [/mnt/build_wrt/include/toplevel.mk:272: world] Error 2
+make[2]: Entering directory '/mnt/build_wrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/mnt/build_wrt/scripts/config'
+make[1]: Entering directory '/mnt/build_wrt'
+make[2]: Entering directory '/mnt/build_wrt'
++ mkdir -p /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl
++ cd /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl
++ mkdir -p bin lib stamp usr/include usr/lib
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/stamp
+touch /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/.prepared
+make[3]: Entering directory '/mnt/build_wrt/target/linux'
+make[4]: Entering directory '/mnt/build_wrt/target/linux/qualcommax'
+{ stamp=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.kbuild_modules; key="$(printf '%s' 'make -C /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67 KCFLAGS="-fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl=target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl=staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl -fno-caller-saves " KAFLAGS="-fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl=target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl=staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl" HOSTCFLAGS="-O2 -I/mnt/build_wrt/staging_dir/host/include -Wall -Wmissing-prototypes -Wstrict-prototypes" CROSS_COMPILE="aarch64-openwrt-linux-musl-" ARCH="arm64" KBUILD_HAVE_NLS=no KBUILD_BUILD_USER="" KBUILD_BUILD_HOST="" KBUILD_BUILD_TIMESTAMP="Tue Dec 22 10:34:53 2026" KBUILD_BUILD_VERSION="0" KBUILD_HOSTLDFLAGS="-L/mnt/build_wrt/staging_dir/host/lib" CONFIG_SHELL="bash" V='\'''\''  cmd_syscalls=  CC="ccache aarch64-openwrt-linux-musl-gcc" KERNELRELEASE=6.18.67 Image modules' | /mnt/build_wrt/staging_dir/host/bin/mkhash md5)"; [ "$(cat $stamp 2>/dev/null)" = "$key" ] && [ -z "$(find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67 /mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/bin  \( -path '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.*' ! -path '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config' \) -prune -o ! -type d -newer $stamp -print -quit)" ] || { rm -f $stamp;  rm -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/vmlinux /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/System.map; make -C /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67 KCFLAGS="-fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl=target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl=staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl -fno-caller-saves " KAFLAGS="-fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl=target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -fmacro-prefix-map=/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl=staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl" HOSTCFLAGS="-O2 -I/mnt/build_wrt/staging_dir/host/include -Wall -Wmissing-prototypes -Wstrict-prototypes" CROSS_COMPILE="aarch64-openwrt-linux-musl-" ARCH="arm64" KBUILD_HAVE_NLS=no KBUILD_BUILD_USER="" KBUILD_BUILD_HOST="" KBUILD_BUILD_TIMESTAMP="Tue Dec 22 10:34:53 2026" KBUILD_BUILD_VERSION="0" KBUILD_HOSTLDFLAGS="-L/mnt/build_wrt/staging_dir/host/lib" CONFIG_SHELL="bash" V=''  cmd_syscalls=  CC="ccache aarch64-openwrt-linux-musl-gcc" KERNELRELEASE=6.18.67 Image modules && echo "$key" > $stamp; }; }
+# If .config did not change, use the previous timestamp to avoid package rebuilds
+cmp -s /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config.modules.save && mv /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config.modules.save /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config; cp -fpR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.config.modules.save
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq60xx/linux-6.18.67/.modules
+make -C image compile TARGET_BUILD=
+make[5]: Entering directory '/mnt/build_wrt/target/linux/qualcommax/image'
+make[5]: Nothing to be done for 'compile'.
+make[5]: Leaving directory '/mnt/build_wrt/target/linux/qualcommax/image'
+make[4]: Leaving directory '/mnt/build_wrt/target/linux/qualcommax'
+make[3]: Leaving directory '/mnt/build_wrt/target/linux'
+time: target/linux/compile#0.19#0.41#0.57
+make[2]: Leaving directory '/mnt/build_wrt'
+export MAKEFLAGS= ;make -w -r buildinfo
+make[2]: Entering directory '/mnt/build_wrt'
+ make[3] diffconfig buildversion feedsversion
+make[2]: Leaving directory '/mnt/build_wrt'
+make[2]: Entering directory '/mnt/build_wrt'
+make[3]: Entering directory '/mnt/build_wrt/package/utils/lua'
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/lua'
+time: package/utils/lua/host-compile#0.06#0.04#0.11
+make[3]: Entering directory '/mnt/build_wrt/package/system/apk'
+make[3]: Leaving directory '/mnt/build_wrt/package/system/apk'
+time: package/system/apk/host-compile#0.07#0.04#0.12
+make[3]: Entering directory '/mnt/build_wrt/package/libs/toolchain'
+echo "libgcc" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libc" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libatomic" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libstdcpp" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libpthread" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "librt" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/toolchain'
+time: package/libs/toolchain/compile#0.12#0.06#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/athena-led'
+mkdir -p /mnt/build_wrt/dl
+SHELL= flock /mnt/build_wrt/tmp/.athena-led-aarch64-unknown-linux-musl-v2.5.0.tar.gz.flock -c '  	/mnt/build_wrt/scripts/download.pl "/mnt/build_wrt/dl" "athena-led-aarch64-unknown-linux-musl-v2.5.0.tar.gz" "skip" "" "https://github.com/zcracker/JDC-AX6600-Athena-LED-Controller/releases/download/v2.5.0/"    '
+echo "athena-led" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/athena-led.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/athena-led'
+time: package/athena-led/compile#0.13#0.09#0.22
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libnl-tiny'
+echo "libnl-tiny" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libnl-tiny.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libnl-tiny'
+time: package/libs/libnl-tiny/compile#0.09#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libjson-c'
+echo "libjson-c" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libjson-c.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libjson-c'
+time: package/libs/libjson-c/compile#0.09#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/utils/lua'
+echo "liblua" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/lua.default.install
+echo "lua" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/lua.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/lua'
+time: package/utils/lua/compile#0.10#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libubox'
+echo "libubox" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libubox.default.install
+echo "libblobmsg-json" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libubox.default.install
+echo "jshn" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libubox.default.install
+echo "libjson-script" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libubox.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libubox'
+time: package/libs/libubox/compile#0.13#0.08#0.22
+make[3]: Entering directory '/mnt/build_wrt/package/system/ubus'
+echo "libubus" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubus.default.install
+echo "libubus-lua" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubus.default.install
+echo "ubus" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubus.default.install
+echo "ubusd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubus.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/ubus'
+time: package/system/ubus/compile#0.15#0.11#0.26
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libffi'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libffi'
+time: package/libs/libffi/compile#0.11#0.07#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libmd'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libmd'
+time: package/libs/libmd/compile#0.08#0.05#0.14
+make[3]: Entering directory '/mnt/build_wrt/package/libs/zlib'
+echo "zlib" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/zlib.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/zlib'
+time: package/libs/zlib/compile#0.09#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/system/uci'
+echo "libuci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/uci.default.install
+echo "libuci-lua" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/uci.default.install
+echo "uci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/uci.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/uci'
+time: package/system/uci/compile#0.12#0.07#0.20
+make[3]: Entering directory '/mnt/build_wrt/package/utils/ucode'
+echo "libucode" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-fs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-log" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-math" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-nl80211" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-rtnl" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-ubus" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-uci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-uloop" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+echo "ucode-mod-digest" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/ucode'
+time: package/utils/ucode/compile#0.24#0.13#0.38
+make[3]: Entering directory '/mnt/build_wrt/package/libs/udebug'
+echo "libudebug" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/udebug.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/udebug'
+time: package/libs/udebug/compile#0.10#0.08#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/network/config/netifd'
+echo "netifd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/netifd.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/config/netifd'
+time: package/network/config/netifd/compile#0.13#0.09#0.26
+make[2]: Circular package/firmware/linux-firmware/compile <- package/kernel/linux/compile dependency dropped.
+make[3]: Entering directory '/mnt/build_wrt/package/firmware/linux-firmware'
+echo "r8152-firmware" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux-firmware.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/firmware/linux-firmware'
+time: package/firmware/linux-firmware/compile#0.11#0.07#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/kernel/gpio-button-hotplug'
+echo "kmod-gpio-button-hotplug" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/gpio-button-hotplug.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/kernel/gpio-button-hotplug'
+time: package/kernel/gpio-button-hotplug/compile#0.10#0.08#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libsepol'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libsepol'
+time: package/libs/libsepol/compile#0.12#0.07#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/libs/pcre2'
+echo "libpcre2" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/pcre2.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/pcre2'
+time: package/libs/pcre2/compile#0.10#0.07#0.17
+make[3]: Entering directory '/mnt/build_wrt/package/libs/musl-fts'
+echo "musl-fts" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/musl-fts.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/musl-fts'
+time: package/libs/musl-fts/compile#0.12#0.09#0.21
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libselinux'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libselinux'
+time: package/libs/libselinux/compile#0.11#0.08#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/network/services/odhcpd'
+echo "odhcpd-ipv6only" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/odhcpd.ipv6only.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/services/odhcpd'
+time: package/network/services/odhcpd/ipv6only/compile#0.12#0.08#0.21
+make[2]: Circular package/system/procd/compile <- package/system/fstools/compile dependency dropped.
+make[3]: Entering directory '/mnt/build_wrt/package/system/ubox'
+echo "ubox" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubox.default.install
+echo "getrandom" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubox.default.install
+echo "logd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ubox.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/ubox'
+time: package/system/ubox/compile#0.17#0.09#0.26
+make[3]: Entering directory '/mnt/build_wrt/package/system/procd'
+echo "procd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/procd.default.install
+echo "procd-ujail" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/procd.default.install
+echo "procd-seccomp" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/procd.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/procd'
+time: package/system/procd/default/compile#0.17#0.11#0.29
+make[3]: Entering directory '/mnt/build_wrt/package/system/hardware-support'
+make[3]: Leaving directory '/mnt/build_wrt/package/system/hardware-support'
+time: package/system/hardware-support/compile#0.04#0.03#0.07
+make[3]: Entering directory '/mnt/build_wrt/package/kernel/linux'
+echo "kernel" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ata-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-loop" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-scsi-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-acompress" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-aead" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-blake2b" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ccm" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-cmac" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-crc32" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-crc32c" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ctr" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-des" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ecb" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-gcm" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-gf128" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ghash" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-hash" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-hmac" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+WARNING: kmod-crypto-kpp is not available in the kernel config - generating empty package
+echo "kmod-crypto-kpp" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-chacha20" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-chacha20poly1305" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-curve25519" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-poly1305" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-manager" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-md5" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-michael-mic" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-null" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-rng" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-geniv" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-seqiv" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha1" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha3" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha256" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha512" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-xxhash" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-btrfs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-smbfs-common" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-cifs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-exfat" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-ext4" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-f2fs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-ksmbd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-msdos" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-netfs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-ntfs3" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-vfat" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-hwmon-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-hwmon-drivetemp" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-i2c-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-hid" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-hid-generic" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-input-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-leds-gpio" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-leds-pwm" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-crc-ccitt" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-crc-itu-t" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-crc16" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-lzo" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-xxhash" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-zstd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-raid6" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-xor" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-zlib-inflate" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-zlib-deflate" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-asn1-decoder" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-oid-registry" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-libphy" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-phylink" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mii" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mdio-devres" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-phylib-qcom" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-phy-ax88796b" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-phy-qca83xx" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-phy-aquantia" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-dsa" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-dsa-qca8k" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-macvlan" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-net-selftests" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-reject" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-reject6" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conntrack" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-log" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-nat" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-nat6" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-flow" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-socket" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-tproxy" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nfnetlink" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conntrack-bridge" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conntrack-netlink" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-bridge" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-nat" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-offload" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-netdev" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-fib" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-socket" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-tproxy" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+WARNING: kmod-nft-xfrm is not available in the kernel config - generating empty package
+echo "kmod-nft-xfrm" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-udptunnel4" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-udptunnel6" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-tun" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-slhc" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ppp" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-pppox" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-pppoe" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mppe" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-act-pedit" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-act-police" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-act-vlan" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-ets" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-flower" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-mqprio-common" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-mqprio" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-prio" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-dnsresolver" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-netlink-diag" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-inet-diag" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-wireguard" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-qrtr" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-qrtr-smd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-qrtr-mhi" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-base" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-cp437" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-cp932" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-cp936" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-cp950" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-iso8859-1" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-utf8" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-ucs2-utils" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mmc" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sdhci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-regmap-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+WARNING: kmod-thermal is not available in the kernel config - generating empty package
+echo "kmod-thermal" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mhi-bus" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-common" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-core" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-uhci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-ohci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-dwc3" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-dwc3-qcom" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-wdm" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-serial" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-serial-ch341" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-serial-cp210x" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-storage" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-storage-extras" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-storage-uas" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net-asix" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net-asix-ax88179" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net-qmi-wwan" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net-rtl8152" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-hid" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb3" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-roles" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-xhci-hcd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/kernel/linux'
+time: package/kernel/linux/compile#1.03#0.14#1.17
+make[3]: Entering directory '/mnt/build_wrt/package/libs/ncurses'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/ncurses'
+time: package/libs/ncurses/host-compile#0.09#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/libs/ncurses'
+echo "terminfo" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ncurses.default.install
+echo "libncurses" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ncurses.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/ncurses'
+time: package/libs/ncurses/compile#0.13#0.09#0.22
+make[3]: Entering directory '/mnt/build_wrt/package/utils/util-linux'
+echo "libuuid" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "libblkid" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "libfdisk" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "libmount" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "libsmartcols" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "blkid" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "cfdisk" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "dmesg" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "fdisk" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "fstrim" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "losetup" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "lsblk" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+echo "sfdisk" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/util-linux.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/util-linux'
+time: package/utils/util-linux/compile#0.22#0.13#0.36
+make[3]: Entering directory '/mnt/build_wrt/package/utils/mtd-utils'
+echo "ubi-utils" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/mtd-utils.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/mtd-utils'
+time: package/utils/mtd-utils/compile#0.09#0.07#0.17
+make[3]: Entering directory '/mnt/build_wrt/package/system/fstools'
+echo "fstools" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/fstools.default.install
+echo "block-mount" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/fstools.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/fstools'
+time: package/system/fstools/compile#0.14#0.09#0.24
+make[3]: Entering directory '/mnt/build_wrt/package/system/fwtool'
+make[3]: Leaving directory '/mnt/build_wrt/package/system/fwtool'
+time: package/system/fwtool/host-compile#0.06#0.05#0.12
+make[3]: Entering directory '/mnt/build_wrt/package/system/fwtool'
+echo "fwtool" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/fwtool.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/fwtool'
+time: package/system/fwtool/compile#0.12#0.06#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libjson-c'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libjson-c'
+time: package/libs/libjson-c/host-compile#0.06#0.05#0.11
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libubox'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libubox'
+time: package/libs/libubox/host-compile#0.09#0.04#0.14
+make[3]: Entering directory '/mnt/build_wrt/package/system/usign'
+make[3]: Leaving directory '/mnt/build_wrt/package/system/usign'
+time: package/system/usign/host-compile#0.07#0.05#0.12
+make[3]: Entering directory '/mnt/build_wrt/package/system/ucert'
+make[3]: Leaving directory '/mnt/build_wrt/package/system/ucert'
+time: package/system/ucert/host-compile#0.07#0.04#0.12
+make[3]: Entering directory '/mnt/build_wrt/package/utils/jsonfilter'
+echo "jsonfilter" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/jsonfilter.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/jsonfilter'
+time: package/utils/jsonfilter/compile#0.11#0.07#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/utils/busybox'
+echo "busybox" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/busybox.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/busybox'
+time: package/utils/busybox/default/compile#0.10#0.09#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/system/openwrt-keyring'
+echo "openwrt-keyring" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/openwrt-keyring.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/openwrt-keyring'
+time: package/system/openwrt-keyring/compile#0.08#0.07#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/system/usign'
+echo "usign" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/usign.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/usign'
+time: package/system/usign/compile#0.10#0.08#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/base-files'
+echo "base-files" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/base-files.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/base-files'
+time: package/base-files/compile#0.13#0.11#0.24
+make[3]: Entering directory '/mnt/build_wrt/package/boot/uboot-tools'
+echo "uboot-envtools" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/uboot-tools.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/boot/uboot-tools'
+time: package/boot/uboot-tools/compile#0.17#0.16#0.34
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/autocore'
+echo "autocore" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/autocore.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/autocore'
+time: package/emortal/autocore/compile#0.08#0.07#0.15
+make[3]: Entering directory '/mnt/build_wrt/package/kernel/ntfs'
+echo "kmod-fs-ntfs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ntfs.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/kernel/ntfs'
+time: package/kernel/ntfs/compile#0.11#0.09#0.20
+make[3]: Entering directory '/mnt/build_wrt/package/utils/e2fsprogs'
+echo "libcomerr" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+echo "libss" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+echo "libext2fs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+echo "libe2p" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+echo "e2fsprogs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+echo "tune2fs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+echo "resize2fs" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/e2fsprogs.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/e2fsprogs'
+time: package/utils/e2fsprogs/compile#0.16#0.12#0.28
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/automount'
+echo "automount" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/automount.ntfs3-mount.install
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/automount'
+time: package/emortal/automount/ntfs3-mount/compile#0.07#0.07#0.15
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/cpufreq'
+echo "cpufreq" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/cpufreq.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/cpufreq'
+time: package/emortal/cpufreq/compile#0.08#0.07#0.15
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/modules/luci-base'
+[ ! -d ./src/ ] || cp -fpR ./src/* /mnt/build_wrt/build_dir/hostpkg/luci-base
+touch /mnt/build_wrt/build_dir/hostpkg/luci-base/.prepared8204a2bbd699781f9801b377e79db3b9_6664517399ebbbc92a37c5bb081b5c53
+touch /mnt/build_wrt/build_dir/hostpkg/luci-base/.configured
+make -C src/ clean po2lmo jsmin
+make[4]: Entering directory '/mnt/build_wrt/feeds/luci/modules/luci-base/src'
+rm -f contrib/lemon lib/*.o lib/plural_formula.c lib/plural_formula.h *.o core.so jsmin po2lmo version.uc
+cc    -DNDEBUG -c -o po2lmo.o po2lmo.c
+cc -std=gnu17 -o contrib/lemon contrib/lemon.c
+./contrib/lemon -q lib/plural_formula.y
+cc    -DNDEBUG -c -o lib/lmo.o lib/lmo.c
+cc    -DNDEBUG -c -o lib/plural_formula.o lib/plural_formula.c
+cc  -o po2lmo po2lmo.o lib/lmo.o lib/plural_formula.o
+cc    -DNDEBUG -c -o jsmin.o jsmin.c
+cc  -o jsmin jsmin.o
+make[4]: Leaving directory '/mnt/build_wrt/feeds/luci/modules/luci-base/src'
+touch /mnt/build_wrt/build_dir/hostpkg/luci-base/.built
+install -d -m0755 /mnt/build_wrt/staging_dir/hostpkg/bin
+install -m0755 src/po2lmo /mnt/build_wrt/staging_dir/hostpkg/bin/po2lmo
+install -m0755 src/jsmin /mnt/build_wrt/staging_dir/hostpkg/bin/jsmin
+find /mnt/build_wrt/staging_dir/host/lib -name '*.la' | xargs -r rm -f;
+mkdir -p /mnt/build_wrt/staging_dir/hostpkg/stamp
+touch /mnt/build_wrt/build_dir/hostpkg/luci-base/.built
+touch /mnt/build_wrt/staging_dir/hostpkg/stamp/.luci-base_installed 
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/modules/luci-base'
+time: package/feeds/luci/luci-base/host-compile#0.38#0.20#0.58
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/contrib/package/lucihttp'
+echo "liblucihttp" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/lucihttp.default.install
+echo "liblucihttp-lua" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/lucihttp.default.install
+echo "liblucihttp-ucode" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/lucihttp.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/contrib/package/lucihttp'
+time: package/feeds/luci/lucihttp/compile#0.12#0.08#0.20
+make[3]: Entering directory '/mnt/build_wrt/package/network/utils/iwinfo'
+echo "libiwinfo" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/iwinfo.default.install
+echo "libiwinfo-data" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/iwinfo.default.install
+echo "iwinfo" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/iwinfo.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/utils/iwinfo'
+time: package/network/utils/iwinfo/compile#0.13#0.08#0.22
+make[3]: Entering directory '/mnt/build_wrt/package/system/rpcd'
+echo "rpcd" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/rpcd.default.install
+echo "rpcd-mod-file" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/rpcd.default.install
+echo "rpcd-mod-iwinfo" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/rpcd.default.install
+echo "rpcd-mod-ucode" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/rpcd.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/system/rpcd'
+time: package/system/rpcd/compile#0.22#0.14#0.36
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/libs/rpcd-mod-luci'
+echo "rpcd-mod-luci" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/rpcd-mod-luci.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/libs/rpcd-mod-luci'
+time: package/feeds/luci/rpcd-mod-luci/compile#0.11#0.07#0.18
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/contrib/package/ucode-mod-html'
+echo "ucode-mod-html" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/ucode-mod-html.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/contrib/package/ucode-mod-html'
+time: package/feeds/luci/ucode-mod-html/compile#0.09#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/feeds/packages/net/cgi-io'
+echo "cgi-io" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/cgi-io.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/packages/net/cgi-io'
+time: package/feeds/packages/cgi-io/compile#0.11#0.08#0.19
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/contrib/package/csstidy'
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/contrib/package/csstidy'
+time: package/feeds/luci/csstidy/host-compile#0.10#0.05#0.16
+make[3]: Entering directory '/mnt/build_wrt/package/utils/ucode'
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/ucode'
+time: package/utils/ucode/host-compile#0.14#0.09#0.23
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/modules/luci-base'
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.prepared_67e0a470bc24a71cfa143becb0be8626_6664517399ebbbc92a37c5bb081b5c53_check
+for d in luasrc ucode htdocs root src; do if [ -d ./$d ]; then mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/$d; cp -fpR ./$d/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/$d/; fi; done
+cp -fpR ../../NOTICE /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base
+cp -fpR ../../LICENSE /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base
+true
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base -mindepth 1 -type f -not -name '.*' -not -name 'version.date' -printf '%T@\n' 2>/dev/null | cut -d. -f1 | sort -n | tail -n1 > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/version.date
+[ ! -d ./src/ ] || cp -fpR ./src/. /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.prepared_67e0a470bc24a71cfa143becb0be8626_6664517399ebbbc92a37c5bb081b5c53
+rm -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.configured_*
+rm -f /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.luci-base_installed
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.configured_98715a68001fc082a2454d67bd205c32
+rm -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.built
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.built_check
+CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " LDFLAGS="-L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/lib -L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs " FPIC="-DPIC -fPIC" LUCI_VERSION="26.357.36439~6527a60" LUCI_GITBRANCH="LuCI Master" make -j1 -C /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src/ AR="aarch64-openwrt-linux-musl-gcc-ar" AS="ccache aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="ccache aarch64-openwrt-linux-musl-gcc" GCC="ccache aarch64-openwrt-linux-musl-gcc" CXX="ccache aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CROSS="aarch64-openwrt-linux-musl-" ARCH="aarch64" clean compile;
+make[4]: Entering directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+rm -f contrib/lemon lib/*.o lib/plural_formula.c lib/plural_formula.h *.o core.so jsmin po2lmo version.uc
+ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify  -DPIC -fPIC -DNDEBUG -c -o lib/luci.o lib/luci.c
+cc -std=gnu17 -o contrib/lemon contrib/lemon.c
+./contrib/lemon -q lib/plural_formula.y
+ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify  -DPIC -fPIC -DNDEBUG -c -o lib/lmo.o lib/lmo.c
+ccache aarch64-openwrt-linux-musl-gcc  -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify  -DPIC -fPIC -DNDEBUG -c -o lib/plural_formula.o lib/plural_formula.c
+ccache aarch64-openwrt-linux-musl-gcc -L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/lib -L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs  -shared -lcrypt -o core.so lib/luci.o lib/lmo.o lib/plural_formula.o
+echo "export const revision = '26.357.36439~6527a60', branch = 'LuCI Master';" > version.uc
+make[4]: Leaving directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " LDFLAGS="-L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/lib -L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs " FPIC="-DPIC -fPIC" LUCI_VERSION="26.357.36439~6527a60" LUCI_GITBRANCH="LuCI Master" make -C /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src/ AR="aarch64-openwrt-linux-musl-gcc-ar" AS="ccache aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="ccache aarch64-openwrt-linux-musl-gcc" GCC="ccache aarch64-openwrt-linux-musl-gcc" CXX="ccache aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CROSS="aarch64-openwrt-linux-musl-" ARCH="aarch64" DESTDIR="/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install"   install;
+make[4]: Entering directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/lib/ucode/luci
+cp core.so /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/lib/ucode/luci/core.so
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/share/ucode/luci
+cp version.uc /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/share/ucode/luci/version.uc
+make[4]: Leaving directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.built
+rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base
+/mnt/build_wrt/scripts/ipkg-remove luci-base /mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci/luci-base-26.357.36439~6527a60.apk
+removed '/mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci/luci-base-26.357.36439~6527a60.apk'
+mkdir -p /mnt/build_wrt/bin/targets/qualcommax/ipq60xx/packages /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/usr/share/ucode/luci
+cp -pR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ucode/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/usr/share/ucode/luci/
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/usr/share/ucode/luci/ -type f -name '*.htm' | while read src; do /mnt/build_wrt/staging_dir/host/bin/sed -i -e 's/<%# *\([^ ]*\)PKG_VERSION *%>/\126.357.36439~6527a60/g' -e 's/"\(<%= *\(media\|resource\) *%>[^"]*\.\(js\|css\)\)"/"\1?v=26.357.36439~6527a60"/g' "$src"; done; find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/usr/share/ucode/luci/ -type f -name '*.ut' | while read src; do /mnt/build_wrt/staging_dir/host/bin/sed -i -e 's/{# *\([^ ]*\)PKG_VERSION *#}/\126.357.36439~6527a60/g' -e 's/"\({{ *\(media\|resource\) *}}[^"]*\.\(js\|css\)\)"/"\1?v=26.357.36439~6527a60"/g' "$src"; done
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/usr/share/ucode/luci/ -type f -name '*.ut' | while read src; do ucode -T, -s -cno-interp,dynlink=luci.core,dynlink=digest,dynlink=log,dynlink=nl80211,dynlink=resolv,dynlink=rtnl,dynlink=ubus,dynlink=uci,dynlink=uloop -o "$src.o" "$src" || exit 1; mv "$src.o" "$src" && chmod 0644 "$src"; done
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/www
+cp -pR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/htdocs/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/www/
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/www/ -type f -name '*.js' | while read src; do if jsmin < "$src" > "$src.o"; then mv "$src.o" "$src"; fi; done
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/www/ -type f -name '*.css' | while read src; do if csstidy "$src" --template=highest --remove_last_semicolon=true "$src.o"; then mv "$src.o" "$src"; fi; done
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/
+cp -pR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/root/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/
+CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " LDFLAGS="-L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/lib -L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs " FPIC="-DPIC -fPIC" LUCI_VERSION="26.357.36439~6527a60" LUCI_GITBRANCH="LuCI Master" make -C /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src/ AR="aarch64-openwrt-linux-musl-gcc-ar" AS="ccache aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="ccache aarch64-openwrt-linux-musl-gcc" GCC="ccache aarch64-openwrt-linux-musl-gcc" CXX="ccache aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CROSS="aarch64-openwrt-linux-musl-" ARCH="aarch64" DESTDIR="/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install"   install;
+make[4]: Entering directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/lib/ucode/luci
+cp core.so /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/lib/ucode/luci/core.so
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/share/ucode/luci
+cp version.uc /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/share/ucode/luci/version.uc
+make[4]: Leaving directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+cp -fpR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/
+chmod -R go-w /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/mnt/build_wrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/mnt/build_wrt/scripts/strip-kmod.sh" PATCHELF="/mnt/build_wrt/staging_dir/host/bin/patchelf" /mnt/build_wrt/scripts/rstrip.sh /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base
+rstrip.sh: /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/usr/lib/ucode/luci/core.so: shared object
+install -d -m0755 /mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/
+(cd /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base; echo "$V_Package_luci_base_conffiles" > conffiles;  echo "$V_Package_luci_base_postinst" > postinst-pkg; chmod 0755 postinst-pkg;)
+( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-base"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/postinst-pkg ] || sed '/^\s*#!/d' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/postinst-pkg"; ) > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/post-install;
+( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/post-install ] || sed '/^\s*#!/d' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/post-install"; ) > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/post-upgrade;
+( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-base"'; echo "default_prerm"; [ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/prerm-pkg ] || sed '/^\s*#!/d' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/prerm-pkg"; ) > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/pre-deinstall;
+[ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/postrm ] || sed -zi 's/^\s*#!/#!/' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/postrm";
+if [ -n "" ]; then echo  > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.rusers; fi;
+if [ -n "" ]; then echo  > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.alternatives; fi;
+(cd /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base && find . -type f,l -printf "/%P\n" | sort > /mnt/build_wrt/tmp/luci-base.list && mv /mnt/build_wrt/tmp/luci-base.list /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.list)
+# Move conffiles to IDIR and build conffiles_static with csums
+if [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/conffiles ]; then mv -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/conffiles /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.conffiles; for file in $(cat /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.conffiles); do [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/$file ] || continue; csum=$(/mnt/build_wrt/staging_dir/host/bin/mkhash sha256 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/$file); echo $file $csum >> /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.conffiles_static; done; fi
+# Some package (base-files) manually append stuff to conffiles
+# Append stuff from it and delete the CONTROL directory since everything else should be migrated
+if [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/CONTROL/conffiles ]; then echo $(IDIR_luci-base)/CONTROL/conffiles >> /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.conffiles; for file in $(cat /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/CONTROL/conffiles); do [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/$file ] || continue; csum=$(/mnt/build_wrt/staging_dir/host/bin/mkhash sha256 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/$file); echo $file $csum >> /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/lib/apk/packages/luci-base.conffiles_static; done; rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/CONTROL/conffiles; fi
+if [ -z "$(ls -A /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/CONTROL 2>/dev/null)" ]; then rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/CONTROL; else echo "CONTROL directory /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base/CONTROL is not empty! This is not right and should be checked!" >&2; exit 1; fi
+SOURCE_DATE_EPOCH=0 /mnt/build_wrt/staging_dir/host/bin/fakeroot /mnt/build_wrt/staging_dir/host/bin/apk mkpkg --info "name:luci-base" --info "version:26.357.36439~6527a60" --info "tags:openwrt:section=luci"  --info "description:LuCI core runtime" --info "arch:aarch64_cortex-a53" --info "license:Apache-2.0" --info "origin:feeds/luci/modules/luci-base" --info "url:https://github.com/openwrt/luci" --info "maintainer:OpenWrt LuCI community" --info "provides:luci-base-any"  --script "post-install:/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/post-install" --script "post-upgrade:/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/post-upgrade" --script "pre-deinstall:/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-aarch64_cortex-a53/luci-base/pre-deinstall" --info "depends:ucode>=2026.02.27 libc rpcd rpcd-mod-file rpcd-mod-luci rpcd-mod-ucode cgi-io ucode-mod-fs ucode-mod-log ucode-mod-uci ucode-mod-ubus ucode-mod-html liblucihttp-ucode" --files "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-aarch64_cortex-a53/luci-base" --sign /mnt/build_wrt/private-key.pem --output "/mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci/luci-base-26.357.36439~6527a60.apk"
+rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn
+/mnt/build_wrt/scripts/ipkg-remove luci-i18n-base-zh-cn /mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci/luci-i18n-base-zh-cn-26.357.36439~6527a60.apk
+removed '/mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci/luci-i18n-base-zh-cn-26.357.36439~6527a60.apk'
+mkdir -p /mnt/build_wrt/bin/targets/qualcommax/ipq60xx/packages /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/etc/uci-defaults
+echo "uci set luci.languages.zh_cn='简体中文 (Simplified Chinese)'; uci commit luci" > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/etc/uci-defaults/luci-i18n-base-zh-cn
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/usr/lib/lua/luci/i18n
+po2lmo /mnt/build_wrt/feeds/luci/modules/luci-base/po/zh_Hans/base.po /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/usr/lib/lua/luci/i18n/base.zh-cn.lmo;
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+export CROSS="aarch64-openwrt-linux-musl-"  NO_RENAME=1 ; NM="aarch64-openwrt-linux-musl-nm" STRIP="/mnt/build_wrt/staging_dir/host/bin/sstrip -z" STRIP_KMOD="/mnt/build_wrt/scripts/strip-kmod.sh" PATCHELF="/mnt/build_wrt/staging_dir/host/bin/patchelf" /mnt/build_wrt/scripts/rstrip.sh /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn
+install -d -m0755 /mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/
+(cd /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn; )
+( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-i18n-base-zh-cn"'; echo "add_group_and_user"; echo "default_postinst"; [ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/postinst-pkg ] || sed '/^\s*#!/d' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/postinst-pkg"; ) > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/post-install;
+( echo "#!/bin/sh"; echo 'export PKG_UPGRADE=1'; [ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/post-install ] || sed '/^\s*#!/d' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/post-install"; ) > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/post-upgrade;
+( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo 'export root="${IPKG_INSTROOT}"'; echo 'export pkgname="luci-i18n-base-zh-cn"'; echo "default_prerm"; [ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/prerm-pkg ] || sed '/^\s*#!/d' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/prerm-pkg"; ) > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/pre-deinstall;
+[ ! -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/postrm ] || sed -zi 's/^\s*#!/#!/' "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/postrm";
+if [ -n "" ]; then echo  > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.rusers; fi;
+if [ -n "" ]; then echo  > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.alternatives; fi;
+(cd /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn && find . -type f,l -printf "/%P\n" | sort > /mnt/build_wrt/tmp/luci-i18n-base-zh-cn.list && mv /mnt/build_wrt/tmp/luci-i18n-base-zh-cn.list /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.list)
+# Move conffiles to IDIR and build conffiles_static with csums
+if [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/conffiles ]; then mv -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/conffiles /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.conffiles; for file in $(cat /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.conffiles); do [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/$file ] || continue; csum=$(/mnt/build_wrt/staging_dir/host/bin/mkhash sha256 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/$file); echo $file $csum >> /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.conffiles_static; done; fi
+# Some package (base-files) manually append stuff to conffiles
+# Append stuff from it and delete the CONTROL directory since everything else should be migrated
+if [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/CONTROL/conffiles ]; then echo $(IDIR_luci-i18n-base-zh-cn)/CONTROL/conffiles >> /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.conffiles; for file in $(cat /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/CONTROL/conffiles); do [ -f /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/$file ] || continue; csum=$(/mnt/build_wrt/staging_dir/host/bin/mkhash sha256 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/$file); echo $file $csum >> /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/lib/apk/packages/luci-i18n-base-zh-cn.conffiles_static; done; rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/CONTROL/conffiles; fi
+if [ -z "$(ls -A /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/CONTROL 2>/dev/null)" ]; then rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/CONTROL; else echo "CONTROL directory /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn/CONTROL is not empty! This is not right and should be checked!" >&2; exit 1; fi
+SOURCE_DATE_EPOCH=0 /mnt/build_wrt/staging_dir/host/bin/fakeroot /mnt/build_wrt/staging_dir/host/bin/apk mkpkg --info "name:luci-i18n-base-zh-cn" --info "version:26.357.36439~6527a60" --info "tags:openwrt:section=luci"  --info "description:Translation for luci-base - 简体中文 (Simplified Chinese)" --info "arch:noarch" --info "license:Apache-2.0" --info "origin:feeds/luci/modules/luci-base" --info "url:" --info "maintainer:" --info "provides:luci-i18n-base-zh-cn-any"  --script "post-install:/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/post-install" --script "post-upgrade:/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/post-upgrade" --script "pre-deinstall:/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/apk-all/luci-i18n-base-zh-cn/pre-deinstall" --info "depends:libc luci-base" --files "/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-all/luci-i18n-base-zh-cn" --sign /mnt/build_wrt/private-key.pem --output "/mnt/build_wrt/bin/packages/aarch64_cortex-a53/luci/luci-i18n-base-zh-cn-26.357.36439~6527a60.apk"
+rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base.installed /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/usr/share/ucode/luci
+cp -pR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ucode/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/usr/share/ucode/luci/
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/usr/share/ucode/luci/ -type f -name '*.htm' | while read src; do /mnt/build_wrt/staging_dir/host/bin/sed -i -e 's/<%# *\([^ ]*\)PKG_VERSION *%>/\126.357.36439~6527a60/g' -e 's/"\(<%= *\(media\|resource\) *%>[^"]*\.\(js\|css\)\)"/"\1?v=26.357.36439~6527a60"/g' "$src"; done; find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/usr/share/ucode/luci/ -type f -name '*.ut' | while read src; do /mnt/build_wrt/staging_dir/host/bin/sed -i -e 's/{# *\([^ ]*\)PKG_VERSION *#}/\126.357.36439~6527a60/g' -e 's/"\({{ *\(media\|resource\) *}}[^"]*\.\(js\|css\)\)"/"\1?v=26.357.36439~6527a60"/g' "$src"; done
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/usr/share/ucode/luci/ -type f -name '*.ut' | while read src; do ucode -T, -s -cno-interp,dynlink=luci.core,dynlink=digest,dynlink=log,dynlink=nl80211,dynlink=resolv,dynlink=rtnl,dynlink=ubus,dynlink=uci,dynlink=uloop -o "$src.o" "$src" || exit 1; mv "$src.o" "$src" && chmod 0644 "$src"; done
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/www
+cp -pR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/htdocs/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/www/
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/www/ -type f -name '*.js' | while read src; do if jsmin < "$src" > "$src.o"; then mv "$src.o" "$src"; fi; done
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/www/ -type f -name '*.css' | while read src; do if csstidy "$src" --template=highest --remove_last_semicolon=true "$src.o"; then mv "$src.o" "$src"; fi; done
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/
+cp -pR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/root/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/
+CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs  -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include -I/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/include/fortify " LDFLAGS="-L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/usr/lib -L/mnt/build_wrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-15.3.0_musl/lib -fuse-ld=bfd -zmax-page-size=4096 -znow -zrelro -zpack-relative-relocs " FPIC="-DPIC -fPIC" LUCI_VERSION="26.357.36439~6527a60" LUCI_GITBRANCH="LuCI Master" make -C /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src/ AR="aarch64-openwrt-linux-musl-gcc-ar" AS="ccache aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base=luci-base -fmacro-prefix-map=/mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl=staging_dir/target-aarch64_cortex-a53_musl -Wl,-z,max-page-size=4096 -Wformat -Werror=format-security -fstack-protector -D_FORTIFY_SOURCE=1 -Wl,-z,now -Wl,-z,relro -Wl,-z,pack-relative-relocs" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="ccache aarch64-openwrt-linux-musl-gcc" GCC="ccache aarch64-openwrt-linux-musl-gcc" CXX="ccache aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CROSS="aarch64-openwrt-linux-musl-" ARCH="aarch64" DESTDIR="/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install"   install;
+make[4]: Entering directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/lib/ucode/luci
+cp core.so /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/lib/ucode/luci/core.so
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/share/ucode/luci
+cp version.uc /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/usr/share/ucode/luci/version.uc
+make[4]: Leaving directory '/mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/src'
+cp -fpR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/ipkg-install/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/
+chmod -R go-w /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base.installed
+mkdir -p /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/root-qualcommax/stamp
+SHELL= flock /mnt/build_wrt/tmp/.root-copy.flock -c 'cp -fpR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-base/. /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/root-qualcommax/'
+touch /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/root-qualcommax/stamp/.luci-base_installed
+echo "luci-base" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-base.default.install
+rm -rf /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn.installed /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn
+mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn/etc/uci-defaults
+echo "uci set luci.languages.zh_cn='简体中文 (Simplified Chinese)'; uci commit luci" > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn/etc/uci-defaults/luci-i18n-base-zh-cn
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn/usr/lib/lua/luci/i18n
+po2lmo /mnt/build_wrt/feeds/luci/modules/luci-base/po/zh_Hans/base.po /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn/usr/lib/lua/luci/i18n/base.zh-cn.lmo;
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn.installed
+mkdir -p /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/root-qualcommax/stamp
+SHELL= flock /mnt/build_wrt/tmp/.root-copy.flock -c 'cp -fpR /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-base/.pkgdir/luci-i18n-base-zh-cn/. /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/root-qualcommax/'
+touch /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/root-qualcommax/stamp/.luci-i18n-base-zh-cn_installed
+echo "luci-i18n-base-zh-cn" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-base.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/modules/luci-base'
+time: package/feeds/luci/luci-base/compile#0.82#1.02#1.98
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/luci-app-athena-led'
+echo "luci-app-athena-led" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-athena-led.default.install
+echo "luci-i18n-athena-led-zh-cn" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-athena-led.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/luci-app-athena-led'
+time: package/emortal/luci-app-athena-led/compile#0.10#0.08#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/libs/jansson'
+echo "jansson" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/jansson.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/jansson'
+time: package/libs/jansson/compile#0.09#0.07#0.26
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libmnl'
+echo "libmnl" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libmnl.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libmnl'
+time: package/libs/libmnl/compile#0.09#0.06#0.15
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libnftnl'
+echo "libnftnl" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libnftnl.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libnftnl'
+time: package/libs/libnftnl/compile#0.11#0.08#0.31
+make[3]: Entering directory '/mnt/build_wrt/package/network/utils/nftables'
+echo "nftables-json" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/nftables.json.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/utils/nftables'
+time: package/network/utils/nftables/json/compile#0.11#0.08#0.21
+make[3]: Entering directory '/mnt/build_wrt/package/network/config/firewall4'
+echo "firewall4" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/firewall4.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/config/firewall4'
+time: package/network/config/firewall4/compile#0.10#0.06#0.16
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/applications/luci-app-firewall'
+echo "luci-app-firewall" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-firewall.default.install
+echo "luci-i18n-firewall-zh-cn" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-firewall.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/applications/luci-app-firewall'
+time: package/feeds/luci/luci-app-firewall/compile#0.12#0.10#0.21
+make[3]: Entering directory '/mnt/build_wrt/package/network/utils/fullconenat-sonic'
+echo "fullconenat-sonic" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/fullconenat-sonic.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/utils/fullconenat-sonic'
+time: package/network/utils/fullconenat-sonic/compile#0.09#0.08#0.17
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/luci-app-fullconenat-sonic'
+echo "luci-app-fullconenat-sonic" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-fullconenat-sonic.default.install
+echo "luci-i18n-fullconenat-sonic-zh-cn" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-fullconenat-sonic.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/luci-app-fullconenat-sonic'
+time: package/emortal/luci-app-fullconenat-sonic/compile#0.12#0.07#0.20
+make[3]: Entering directory '/mnt/build_wrt/package/utils/bzip2'
+make[3]: Leaving directory '/mnt/build_wrt/package/utils/bzip2'
+time: package/utils/bzip2/compile#0.09#0.08#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/libs/argp-standalone'
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/argp-standalone'
+time: package/libs/argp-standalone/compile#0.11#0.07#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/libs/elfutils'
+echo "libelf" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/elfutils.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/elfutils'
+time: package/libs/elfutils/compile#0.10#0.07#0.18
+make[3]: Entering directory '/mnt/build_wrt/package/libs/libbpf'
+echo "libbpf" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/libbpf.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/libs/libbpf'
+time: package/libs/libbpf/compile#0.10#0.07#0.17
+make[3]: Entering directory '/mnt/build_wrt/package/network/utils/iptables'
+make[3]: Leaving directory '/mnt/build_wrt/package/network/utils/iptables'
+time: package/network/utils/iptables/compile#0.10#0.09#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/network/utils/iproute2'
+echo "ip-full" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/iproute2.ipfull.install
+echo "dcb" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/iproute2.ipfull.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/utils/iproute2'
+time: package/network/utils/iproute2/ipfull/compile#0.16#0.11#0.27
+make[3]: Entering directory '/mnt/build_wrt/package/network/utils/iproute2'
+echo "tc-tiny" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/iproute2.tctiny.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/utils/iproute2'
+time: package/network/utils/iproute2/tctiny/compile#0.12#0.11#0.23
+make[3]: Entering directory '/mnt/build_wrt/package/network/config/qca-ppe-qos'
+echo "qca-ppe-qos" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/qca-ppe-qos.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/config/qca-ppe-qos'
+time: package/network/config/qca-ppe-qos/compile#0.09#0.06#0.15
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/luci-app-qca-ppe-qos'
+echo "luci-app-qca-ppe-qos" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-qca-ppe-qos.default.install
+echo "luci-i18n-qca-ppe-qos-zh-cn" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-app-qca-ppe-qos.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/luci-app-qca-ppe-qos'
+time: package/emortal/luci-app-qca-ppe-qos/compile#0.09#0.08#0.18
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/libs/luci-lib-uqr'
+echo "luci-lib-uqr" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-lib-uqr.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/libs/luci-lib-uqr'
+time: package/feeds/luci/luci-lib-uqr/compile#0.10#0.07#0.18
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/modules/luci-mod-network'
+echo "luci-mod-network" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-mod-network.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/modules/luci-mod-network'
+time: package/feeds/luci/luci-mod-network/compile#0.10#0.07#0.17
+make[3]: Entering directory '/mnt/build_wrt/feeds/luci/modules/luci-mod-status'
+echo "luci-mod-status" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/luci-mod-status.default.install
+make[3]: Leaving directory '/mnt/build_wrt/feeds/luci/modules/luci-mod-status'
+time: package/feeds/luci/luci-mod-status/compile#0.11#0.07#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/network/ipv6/odhcp6c'
+echo "odhcp6c" >> /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/odhcp6c.default.install
+make[3]: Leaving directory '/mnt/build_wrt/package/network/ipv6/odhcp6c'
+time: package/network/ipv6/odhcp6c/compile#0.12#0.06#0.19
+make[3]: Entering directory '/mnt/build_wrt/package/emortal/luci-app-router-tool'
+touch /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/.prepared_079ca6f9ec6d438c2f7bdf2259644b41_6664517399ebbbc92a37c5bb081b5c53_check
+for d in luasrc ucode htdocs root src; do if [ -d ./$d ]; then mkdir -p /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/$d; cp -fpR ./$d/* /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/$d/; fi; done
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/htdocs/luci-static/resources/view/network
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/htdocs/luci-static/resources/view/status
+install -d -m0755 /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/root/usr/share/ucode/luci/template/admin_status/
+cp -fpR /mnt/build_wrt/feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/htdocs/luci-static/resources/view/network/interfaces-router-tool.js
+cp -fpR /mnt/build_wrt/feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/htdocs/luci-static/resources/view/network/wireless-router-tool.js
+cp -fpR /mnt/build_wrt/feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/index.js /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/htdocs/luci-static/resources/view/status/index-router-tool.js
+cp -fpR /mnt/build_wrt/feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/29_ports.js /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/htdocs/luci-static/resources/view/status/ports-router-tool.js
+cp -fpR /mnt/build_wrt/feeds/luci/modules/luci-mod-status/ucode/template/admin_status/index.ut /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/root/usr/share/ucode/luci/template/admin_status/overview-router-tool.ut
+true
+find /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool -mindepth 1 -type f -not -name '.*' -not -name 'version.date' -printf '%T@\n' 2>/dev/null | cut -d. -f1 | sort -n | tail -n1 > /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/version.date
+[ ! -d ./src/ ] || cp -fpR ./src/. /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool
+
+Applying /mnt/build_wrt/package/emortal/luci-app-router-tool/patches/001-integrate-network-interfaces.patch using plaintext: 
+patching file htdocs/luci-static/resources/view/network/interfaces-router-tool.js
+
+Applying /mnt/build_wrt/package/emortal/luci-app-router-tool/patches/002-align-interface-traffic-counters.patch using plaintext: 
+patching file htdocs/luci-static/resources/view/network/interfaces-router-tool.js
+Hunk #2 succeeded at 163 with fuzz 2.
+
+Applying /mnt/build_wrt/package/emortal/luci-app-router-tool/patches/003-align-overview-port-traffic-counters.patch using plaintext: 
+patching file htdocs/luci-static/resources/view/status/index-router-tool.js
+patching file htdocs/luci-static/resources/view/status/ports-router-tool.js
+patching file root/usr/share/ucode/luci/template/admin_status/overview-router-tool.ut
+Hunk #1 FAILED at 62.
+1 out of 1 hunk FAILED -- saving rejects to file root/usr/share/ucode/luci/template/admin_status/overview-router-tool.ut.rej
+Patch failed!  Please fix /mnt/build_wrt/package/emortal/luci-app-router-tool/patches/003-align-overview-port-traffic-counters.patch!
+make[3]: *** [/mnt/build_wrt/feeds/luci/luci.mk:423: /mnt/build_wrt/build_dir/target-aarch64_cortex-a53_musl/luci-app-router-tool/.prepared_079ca6f9ec6d438c2f7bdf2259644b41_6664517399ebbbc92a37c5bb081b5c53] Error 1
+make[3]: Leaving directory '/mnt/build_wrt/package/emortal/luci-app-router-tool'
+time: package/emortal/luci-app-router-tool/compile#0.09#0.11#0.19
+    ERROR: package/emortal/luci-app-router-tool failed to build.
+make[2]: *** [package/Makefile:257: package/emortal/luci-app-router-tool/compile] Error 1
+make[2]: Leaving directory '/mnt/build_wrt'
+make[1]: *** [package/Makefile:253: /mnt/build_wrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.package_compile] Error 2
+make[1]: Leaving directory '/mnt/build_wrt'
+make: *** [/mnt/build_wrt/include/toplevel.mk:274: world] Error 2
