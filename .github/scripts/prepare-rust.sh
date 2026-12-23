@@ -10,6 +10,12 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPORT_DIR="${GITHUB_WORKSPACE:-$PWD}/build-reports"
 mkdir -p "$REPORT_DIR"
 
+# 上游 feed 已移除 lang/rust 时无需准备 Rust 工具链，直接跳过（配置中已关闭所有 Rust 包）
+if [ ! -f "$RUST_FEED/rust-values.mk" ]; then
+	echo "Skip Rust toolchain: $RUST_FEED/rust-values.mk not present in feeds"
+	exit 0
+fi
+
 # Ask the feed for its target triple so CI and OpenWrt use the same mapping.
 RUST_TARGET=$(make --no-print-directory -s -f - TOPDIR="$PWD" ci-rust-target <<'MAKE'
 include $(TOPDIR)/rules.mk

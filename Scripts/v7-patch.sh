@@ -31,6 +31,11 @@ else
 	exit 1
 fi
 
+echo "== V8-00. 移除上游失效的 router-tool 补丁 =="
+# 上游 luci-mod-status 的 admin_status/index.ut 已变更，003 补丁 hunk 失败导致 make 终止；
+# 001/002 两个补丁保留，仅删除失效的外观对齐补丁，不影响功能。
+rm -f "./package/emortal/luci-app-router-tool/patches/003-align-overview-port-traffic-counters.patch"
+
 echo "== V8-0a. 修复 athena-led 双包文件冲突 =="
 # zcracker 预编译的 athena-led 已自带 /etc/config/athena_led、/etc/init.d/athena_led、/usr/sbin/athena-led。
 # 界面包（无论来自 feeds 还是克隆提取到 package/ 根目录）也带这三份文件，apk 安装会互相覆盖导致构建失败。
